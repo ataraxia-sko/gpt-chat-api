@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GPT Chat</title>
+</head>
+<body>
+<h1>GPT Chat</h1>
+
+<div id="chat-box" style="height:300px; overflow:auto; border:1px solid black;"></div>
+
+<input type="text" id="message" />
+<button onclick="sendMessage()">Send</button>
+
+<script>
+let sessionId = null;
+
+async function sendMessage() {
+    const messageInput = document.getElementById("message");
+    const chatBox = document.getElementById("chat-box");
+
+    const message = messageInput.value;
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            session_id: sessionId,
+            message: message
+        })
+    });
+
+    const data = await response.json();
+
+    sessionId = data.session_id;
+
+    chatBox.innerHTML += "<p><b>Me:</b> " + data.user_message + "</p>";
+    chatBox.innerHTML += "<p><b>GPT:</b> " + data.assistant_message + "</p>";
+
+    messageInput.value = "";
+}
+</script>
+
+</body>
+</html>

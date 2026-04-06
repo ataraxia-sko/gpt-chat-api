@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.idea/
+.git/
+.gitignore
+chat.db
+.env
